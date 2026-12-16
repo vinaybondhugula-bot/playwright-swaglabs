@@ -27,5 +27,5 @@ jobs:
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
 
-      - name: Run Playwright tests
-        run: pytest -v -s
+      - name: Run Playwright tests in parallel
+        run: pytest -n 2 -v -s
