@@ -10,6 +10,7 @@ class Login_Page:
         self.username = page.locator("#user-name")
         self.password = page.locator("#password")
         self.login_button = page.locator("#login-button")
+        #error message when login with empty details.
         self.error_message = page.locator(
             "[data-test='error']"
         ).filter(
@@ -21,6 +22,18 @@ class Login_Page:
             "heading", name="Products", exact=True)
         self.second_title = page.locator(".title").filter(
             has_text="Products")
+        #all user in loginpage
+        self.login_credentials = page.locator(".login_credentials")
+        #all password in login page.
+        self.login_password = page.locator(".login_password")
+
+        #locked_out_user error
+        self.locked_out_user = page.locator(".error-message-container").filter(
+            has_text="Epic sadface: Sorry, this user has been locked out.")
+        #menu icon
+        self.menu = page.locator(".bm-burger-button")
+        #logout
+        self.logout = page.locator("#logout_sidebar_link") 
 
     def fill_username_password(self):
         self.username.fill("standard_user")
@@ -38,6 +51,37 @@ class Login_Page:
         expect(self.error_message).to_contain_text(
             "Epic sadface: Username is required"
         )
+    def verify_all_users_login(self):
+        # usernames = self.login_credentials.evaluate_all("""
+        #     elements => Array.from(elements[0].childNodes)
+        #     .filter(node => node.nodeType == Node.TEXT_NODE)
+        #     .map(node => node.textContent.trim())
+        #     .filter(text => text !== "")
+        #     """)
+        username_text = self.login_credentials.inner_text()
+        usernames = [user.strip() for user in username_text.splitlines()[1:]]
+        print(usernames)
+
+        password_text = self.login_password.inner_text()
+        password = [user.strip() for user in password_text.splitlines()[1:]]
+        print(password)
+
+        for user in usernames:
+            self.username.fill(user)
+            self.password.fill(password[0])
+            self.login_button.click()
+            if self.locked_out_user.is_visible():
+                print(self.locked_out_user.inner_text())
+                assert self.locked_out_user.inner_text() == "Epic sadface: Sorry, this user has been locked out." 
+            else:    
+                title = self.page.title()
+                print("Browser title:", title)
+                assert title == "Swag Labs"
+                expect(self.menu).to_be_visible()
+                self.menu.click()
+                expect(self.logout).to_be_visible()
+                self.logout.click()
+
     def verify_page_title(self):
         title = self.page.title()
         print("Browser title:", title)

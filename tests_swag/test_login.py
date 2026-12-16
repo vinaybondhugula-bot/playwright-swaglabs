@@ -7,6 +7,13 @@ def test_invalid_login(swaglab_page):
 	login_page = Login_Page(swaglab_page)
 
 	login_page.verify_error_message()
+
+def test_verify_all_users_login(swaglab_page):
+	login_page = Login_Page(swaglab_page)
+
+	login_page.verify_all_users_login()
+
+
 def test_valid_login(swaglab_page):
 
 
