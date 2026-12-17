@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 *.pyc
 git_token.txt
+source_bin.txt

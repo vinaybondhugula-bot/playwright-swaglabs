@@ -35,9 +35,9 @@ class Login_Page:
         #logout
         self.logout = page.locator("#logout_sidebar_link") 
 
-    def fill_username_password(self):
-        self.username.fill("standard_user")
-        self.password.fill("secret_sauce")
+    def fill_username_password(self,username,password):
+        self.username.fill(username)
+        self.password.fill(password)
 
     def click_login(self):
         expect(self.login_button).to_be_visible()
@@ -90,5 +90,11 @@ class Login_Page:
         print("Current URL:", self.page.url)
         expect(self.second_title).to_be_visible()
         expect(self.second_title).to_have_text("Products")
+
+    def verify_user_logout(self):
+        expect(self.menu).to_be_visible()
+        self.menu.click()
+        expect(self.logout).to_be_visible()
+        self.logout.click()
 
 

@@ -19,7 +19,7 @@ def test_valid_login(swaglab_page):
 
 	login_page = Login_Page(swaglab_page)
 
-	login_page.fill_username_password()
+	login_page.fill_username_password("standard_user","secret_sauce")
 	login_page.click_login()
 
 	login_page.verify_page_title()
