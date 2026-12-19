@@ -107,6 +107,10 @@ def test_post_api(playwright:Playwright, user_data):
 
 
 
-
-
 #pytest api_tests/test_post_api.py -v -s
+
+
+
+
+
+
