@@ -1,14 +1,13 @@
 import pytest
 import uuid
 from playwright.sync_api import Playwright
+from config.config import url
 
 
 @pytest.fixture
 def random_created_user(playwright: Playwright):
 
     request = playwright.request.new_context()
-
-    url = "https://gorest.co.in/public/v3/users"
 
     payload = {
         "name": "Delete Test User",

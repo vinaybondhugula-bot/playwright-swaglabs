@@ -1,4 +1,5 @@
 from playwright.sync_api import Playwright
+from config.config import url
 
 def test_delete_api(playwright: Playwright, random_created_user):
 
@@ -15,7 +16,7 @@ def test_delete_api(playwright: Playwright, random_created_user):
         "Accept": "application/json"
     }
 
-    delete_url = f"https://gorest.co.in/public/v3/users/{user_id}"
+    delete_url = f"{url}/{user_id}"
 
     delete_response = request.delete(
         delete_url,

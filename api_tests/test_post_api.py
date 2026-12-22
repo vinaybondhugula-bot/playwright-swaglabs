@@ -1,24 +1,11 @@
 from playwright.sync_api import Playwright
-import csv, pytest, uuid
-
-def users_creat_through_csv(filepath):
-	with open(filepath, mode='r', encoding = 'utf-8') as f:
-		return list(csv.DictReader(f))
-
-def add_created_users_in_csv(filepath, user):
-    with open(filepath, mode="a", newline="", encoding="utf-8") as f:
-        fieldnames = ["id", "name", "email", "status"]
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-
-        if f.tell() == 0:
-            writer.writeheader()
-
-        user = {key: user[key] for key in fieldnames}
-        writer.writerow(user)
+import pytest, uuid
+from utils.api_helpers import users_create_through_csv, add_created_users_in_csv
+from utils.logger import logger
 
 @pytest.mark.parametrize(
 	"user_data",
-	users_creat_through_csv("api_tests/gorest_test_users.csv"),
+	users_create_through_csv("api_tests/test_data/gorest_test_users.csv"),
 	ids=lambda user:user['name'])
 
 def test_post_api(playwright:Playwright, user_data):
@@ -31,10 +18,10 @@ def test_post_api(playwright:Playwright, user_data):
 		url = "https://gorest.co.in/public/v3/users"
 
 		payload = {
-			"name": user_data["name"],
+		    "name": user_data['name'],
 		    "email": unique_email,
-		    "status": user_data["status"]
-	    }
+		    "status": "active"
+		}
 		headers = {
 			"Authorization" : "Bearer gorest_SK1PeDf8K84GFJ4suHZYqiMx9AVb7p8KUcTyCMCEwAp3unYDm",
 			"Accept" : "application/json"
@@ -47,7 +34,9 @@ def test_post_api(playwright:Playwright, user_data):
 			headers=headers,
 			)
 
-		print("status response:", response.status)
+		logger.info("========== POST API TEST STARTED ==========")
+		logger.info(f"status response: {response.status}")
+		logger.info(f"resbonse body: {response.text()} ")
 
 		
 		if response.status == 201:
@@ -67,9 +56,10 @@ def test_post_api(playwright:Playwright, user_data):
 		user = response.json()
 		print("user type", type(user))
 		print("user:",user)
+		logger.info("========== POST API TEST ENDED ==========")
 
 		#users are uploaded in csv
-		add_created_users_in_csv("api_tests/created_users.csv", user)
+		add_created_users_in_csv("api_tests/test_data/created_users.csv", user)
 
 
 		# extract newly created users.
@@ -108,7 +98,8 @@ def test_post_api(playwright:Playwright, user_data):
 
 
 #pytest api_tests/test_post_api.py -v -s
-
+#python -m pytest 'api_tests/test_post_api.py::test_post_api[Ananya Rao]' -v -s
+#for single test also we can run.
 
 
 

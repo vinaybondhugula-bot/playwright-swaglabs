@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 git_token.txt
 source_bin.txt
+
+# API generated files
+api_tests/logs/
+api_tests/test_data/created_users.csv

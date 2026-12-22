@@ -1,5 +1,5 @@
 from playwright.sync_api import Playwright, expect
-#import requests
+from utils.logger import logger
 import pytest
 
 def test_get_api(playwright:Playwright):
@@ -15,12 +15,18 @@ def test_get_api(playwright:Playwright):
 
 		response = request.get(url)
 
-		print("status_code:", response.status)
-		
-		user = response.json()
+		logger.info("========== GET API TEST STARTED ==========")
+		logger.info(f"status_code:{response.status}")
+		logger.info("========== GET API TEST COMPLETED ==========")
 
-		print("Response type:", type(user))
+		if response.status == 400:
+			logger.error(f"Bad request: {response.text()}")
+			pytest.fail("get api returned 400-")
+		else:
+			user = response.json()
+		
 		print("user is :",user['data'])
+		print("Response type:", type(user))
 		print("keys:", user.keys())
 		#print("response text is: ",response.text)
 
@@ -32,9 +38,21 @@ def test_get_api(playwright:Playwright):
 
 		assert isinstance(user['data'], list)
 		assert len(user['data']) == 2
+
+		logger.warning("Something unexpected happened")
+		logger.error("API request failed")
+	except Exception as e:
+		logger.exception(f"get api test failed:{e}")
+		raise
 	finally:
 		request.dispose()
 
 
 
 #pytest api_tests/test_get_api.py -v -s
+
+
+
+
+
+
