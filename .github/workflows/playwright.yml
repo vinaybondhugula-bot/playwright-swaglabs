@@ -29,3 +29,5 @@ jobs:
 
       - name: Run Playwright tests in parallel
         run: pytest -n 2 -v -s
+        env:
+          NODE_OPTIONS: --dns-result-order=ipv4first
