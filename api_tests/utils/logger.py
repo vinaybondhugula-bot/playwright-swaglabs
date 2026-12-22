@@ -1,5 +1,6 @@
-import logging
+import logging, os
 
+os.makedirs("api_tests/logs",exist_ok=True)
 logging.basicConfig(
     filename="api_tests/logs/api_tests.log",
     level=logging.INFO,
